@@ -6,10 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Project extends Model
 {
-    protected $fillable = [
-        'title',
-        'description',
-        'skills_required',
-        'max_members'
-    ];
+    // protected $fillable = [
+    //     'title',
+    //     'description',
+    //     'skills_required',
+    //     'max_members'
+    // ];
 }

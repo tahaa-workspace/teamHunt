@@ -1,13 +1,75 @@
-<h2>Edit Project</h2>
+@extends('layouts.app')
 
-<form method="POST" action="/projects/{{ $project->id }}">
-    @csrf
-    @method('PUT')
+@section('title', 'Edit Project')
 
-    <input type="text" name="title" value="{{ $project->title }}"><br><br>
-    <textarea name="description">{{ $project->description }}</textarea><br><br>
-    <input type="text" name="skills_required" value="{{ $project->skills_required }}"><br><br>
-    <input type="number" name="max_members" value="{{ $project->max_members }}"><br><br>
+@section('content')
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Edit Project</h3>
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="{{ url('/projects/' . $project->id) }}" novalidate>
+                        @csrf
+                        @method('PUT')
 
-    <button>Update Project</button>
-</form>
+                        <div class="mb-3">
+                            <label for="title" class="form-label fw-bold">
+                                Project Title <span class="text-danger">*</span>
+                            </label>
+                            <input type="text" name="title" id="title"
+                                   class="form-control @error('title') is-invalid @enderror"
+                                   value="{{ old('title', $project->title) }}">
+                            @error('title')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="description" class="form-label fw-bold">
+                                Description <span class="text-danger">*</span>
+                            </label>
+                            <textarea name="description" id="description" rows="6"
+                                      class="form-control @error('description') is-invalid @enderror">{{ old('description', $project->description) }}</textarea>
+                            @error('description')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="skills_required" class="form-label fw-bold">
+                                Required Skills <span class="text-danger">*</span>
+                            </label>
+                            <input type="text" name="skills_required" id="skills_required"
+                                   class="form-control @error('skills_required') is-invalid @enderror"
+                                   value="{{ old('skills_required', $project->skills_required) }}">
+                            @error('skills_required')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                            <div class="form-text">Separate skills with commas (optional)</div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="max_members" class="form-label fw-bold">
+                                Max Team Members <span class="text-danger">*</span>
+                            </label>
+                            <input type="number" name="max_members" id="max_members"
+                                   min="1" max="50"
+                                   class="form-control @error('max_members') is-invalid @enderror"
+                                   value="{{ old('max_members', $project->max_members) }}">
+                            @error('max_members')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="d-grid d-md-flex justify-content-md-end gap-2">
+                            <a href="{{ route('projects.index') }}" class="btn btn-secondary btn-lg">Cancel</a>
+                            <button type="submit" class="btn btn-primary btn-lg">Update Project</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection

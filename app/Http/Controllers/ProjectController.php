@@ -20,26 +20,60 @@ class ProjectController extends Controller
 
     public function store(Request $request)
     {
-        Project::create($request->all());
-        return redirect()->route('projects.index');
+        $validated = $request->validate([
+            'title'           => 'required|string|max:255',
+            'description'     => 'required|string',
+            'skills_required' => 'required|string|max:500',
+            'max_members'     => 'required|integer|min:1|max:50',
+        ]);
+
+        // Project::create($validated);
+
+        $project = new Project();
+        $project->title = $validated['title'];
+        $project->description = $validated['description'];
+        $project->skills_required = $validated['skills_required'];
+        $project->max_members = $validated['max_members'];
+        $project->save();
+
+        return redirect()->route('projects.index')
+                         ->with('success', 'Project created successfully!');
     }
 
     public function edit($id)
     {
-        $project = Project::find($id);
+        $project = Project::findOrFail($id);
         return view('projects.edit', compact('project'));
     }
 
     public function update(Request $request, $id)
     {
-        $project = Project::find($id);
-        $project->update($request->all());
-        return redirect()->route('projects.index');
+        $project = Project::findOrFail($id);
+
+        $validated = $request->validate([
+            'title'           => 'required|string|max:255',
+            'description'     => 'required|string',
+            'skills_required' => 'required|string|max:500',
+            'max_members'     => 'required|integer|min:1|max:50',
+        ]);
+
+        // $project->update($validated);
+
+        $project->title           = $validated['title'];
+        $project->description     = $validated['description'];
+        $project->skills_required = $validated['skills_required'] ?? null;
+        $project->max_members     = $validated['max_members'];
+        $project->save();
+
+        return redirect()->route('projects.index')
+                         ->with('success', 'Project updated successfully!');
     }
 
     public function destroy($id)
     {
-        Project::destroy($id);
-        return redirect()->route('projects.index');
+        Project::findOrFail($id)->delete();
+
+        return redirect()->route('projects.index')
+                         ->with('success', 'Project deleted successfully!');
     }
 }
